@@ -37,6 +37,13 @@ const pages = [
       'Designed a concept app for Cornell freshmen to discover clubs and communities.',
     image: '/images/share/connectu.jpg',
   },
+  {
+    route: 'work/wanda',
+    title: `WANDA | ${NAME}`,
+    description:
+      'Designed an AI nutrition chatbot and cooking community for parents and caregivers.',
+    image: '/images/share/wanda.jpg',
+  },
 ];
 
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || '';

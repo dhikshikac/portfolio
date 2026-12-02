@@ -2,6 +2,19 @@ import { hasCaseStudy } from '../pages/case-studies/caseStudyRoutes';
 
 export const projects = [
   {
+    slug: 'wolters-kluwer',
+    title: 'Wolters Kluwer',
+    tags: ['CONTRACT', 'WEBSITE', 'DESIGN'],
+    thumbnail: '/videos/wolters-thumb.mp4',
+    poster: '/images/posters/wolters-thumb.webp',
+    description:
+      'Designed a GenAI research tool for a global professional information company.',
+    role: 'Product Designer',
+    team: '2 Project Managers, 6 Product Designers',
+    timeframe: '1 Semester, January – May 2026',
+    tools: ['Figma'], 
+  },
+  {
     slug: 'paper-searcher',
     title: 'PaperSearcher',
     tags: ['PROJECT', 'WEBSITE', 'DESIGN/DEV'],
@@ -16,6 +29,19 @@ export const projects = [
     externalUrl: 'https://github.com/SuhaniA112/research',
   },
   {
+    slug: 'wanda',
+    title: 'WANDA - Cultural Chatbot',
+    tags: ['NON-PROFIT', 'WEBSITE', 'DESIGN'],
+    thumbnail: '/videos/wanda-thumb.mp4',
+    poster: '/images/posters/wanda-thumb.webp',
+    description:
+      'Designed an AI nutrition chatbot and cooking community for parents and caregivers.',
+    role: 'Product Designer',
+    team: '1 PM, 1 Technical Lead, 2 Designers, 4 Developers',
+    timeframe: '1 Semester, August – December 2026',
+    tools: ['Figma'],
+  },
+  {
     slug: 'ascent-pharma',
     title: 'Ascent Pharmaceuticals',
     tags: ['INTERNSHIP', 'DESKTOP APP', 'DEV'],
@@ -28,19 +54,6 @@ export const projects = [
     timeframe: '3 Months, June – August 2026',
     tools: ['Python', 'PyQt6', 'SQLite'],
     externalUrl: 'https://github.com/dhikshikac/Ascent-Inventory',
-  },
-  {
-    slug: 'wolters-kluwer',
-    title: 'Wolters Kluwer',
-    tags: ['CONTRACT', 'WEBSITE', 'DESIGN'],
-    thumbnail: '/videos/wolters-thumb.mp4',
-    poster: '/images/posters/wolters-thumb.webp',
-    description:
-      'Designed a GenAI research tool for a global professional information company.',
-    role: 'Product Designer',
-    team: '2 Project Managers, 6 Product Designers',
-    timeframe: '1 Semester, January – May 2026',
-    tools: ['Figma'], 
   },
   {
     slug: 'hudson-valley-textile',
@@ -85,7 +98,7 @@ export function projectHasCaseStudy(project) {
 }
 
 /** Written-up case studies, surfaced on their own above the grid. */
-export const PINNED_SLUGS = ['hudson-valley-textile', 'wolters-kluwer'];
+export const PINNED_SLUGS = ['wanda', 'hudson-valley-textile'];
 
 export const pinnedProjects = PINNED_SLUGS.map((slug) =>
   projects.find((project) => project.slug === slug),

@@ -533,6 +533,178 @@
   }
 }
 
+/* Color families of a design system: name and use on the left, small
+   swatches on the right, one row per family */
+.cs-swatch-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cs-swatch-group {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.cs-swatch-group-title {
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.cs-swatch-group-use {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.cs-swatches--compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 10px;
+}
+
+.cs-swatches--compact li {
+  width: 66px;
+}
+
+.cs-swatches--compact .cs-swatch {
+  height: 38px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+}
+
+.cs-swatches--compact .cs-swatch-hex {
+  font-size: 0.7rem;
+}
+
+.cs-swatches--compact .cs-swatch-use {
+  font-size: 0.66rem;
+}
+
+@media (max-width: 760px) {
+  .cs-swatch-group {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .cs-swatches--compact li {
+    width: calc((100% - 30px) / 4);
+  }
+}
+
+/* Design system specs drawn live: type scale, radius and spacing tokens */
+.cs-ds-type,
+.cs-ds-radius,
+.cs-ds-spacing {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-ds-type li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--cs-card-border);
+}
+
+.cs-ds-type li:last-child {
+  border-bottom: none;
+}
+
+.cs-ds-type-sample {
+  font-family: Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.2;
+  color: var(--cs-card-heading);
+}
+
+.cs-ds-spec,
+.cs-ds-value {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--cs-card-body);
+  white-space: nowrap;
+}
+
+.cs-ds-use {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.cs-ds-radius {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.cs-ds-radius li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.cs-ds-radius-box {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+  border: 1.5px solid #8b3014;
+  background: rgba(209, 82, 80, 0.08);
+}
+
+.cs-ds-subtitle {
+  margin-top: 4px;
+}
+
+.cs-ds-spacing li {
+  display: grid;
+  grid-template-columns: 92px 104px 40px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+}
+
+.cs-ds-bar {
+  height: 10px;
+  border-radius: 3px;
+  background: #d15250;
+}
+
+/* Grid items may otherwise grow to fit the unwrapped specs */
+.cs-ds > .cs-card {
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .cs-ds-type li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .cs-ds-radius-box {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cs-ds-spacing li {
+    grid-template-columns: 84px 100px 36px;
+  }
+
+  .cs-ds-spacing .cs-ds-use {
+    grid-column: 1 / -1;
+    margin-top: -4px;
+  }
+}
+
 /* Short bullet list inside a card */
 .cs-card-list {
   display: flex;
@@ -612,6 +784,35 @@
 .cs-image-row--weighted {
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   align-items: start;
+}
+
+.cs-image-row--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cs-image-row--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .cs-image-row.cs-image-row--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* A short list set like body text, e.g. How Might We questions */
+.cs-prose-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-primary);
 }
 
 /* Columns follow the two sketches' shapes so they end up the same height */
