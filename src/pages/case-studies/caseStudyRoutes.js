@@ -6,6 +6,8 @@ const CASE_STUDY_SLUGS = new Set([
   'hudson-valley-textile',
   'connectu',
   'wanda',
+  'ascent-pharma',
+  'paper-searcher',
 ]);
 
 const caseStudies = {
@@ -13,6 +15,8 @@ const caseStudies = {
   'hudson-valley-textile': lazy(() => import('./hvtp/index')),
   connectu: lazy(() => import('./connectu/index')),
   wanda: lazy(() => import('./wanda/index')),
+  'ascent-pharma': lazy(() => import('./ascent/index')),
+  'paper-searcher': lazy(() => import('./paper/index')),
 };
 
 export function hasCaseStudy(slug) {

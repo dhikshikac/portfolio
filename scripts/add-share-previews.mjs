@@ -44,6 +44,20 @@ const pages = [
       'Designed an AI nutrition chatbot and cooking community for parents and caregivers.',
     image: '/images/share/wanda.jpg',
   },
+  {
+    route: 'work/ascent-pharma',
+    title: `Ascent Pharmaceuticals | ${NAME}`,
+    description:
+      'Built a centralized desktop application for tracking employee-issued electronics and organizational assets across departments.',
+    image: '/images/share/ascent-pharma.jpg',
+  },
+  {
+    route: 'work/paper-searcher',
+    title: `PaperSearcher | ${NAME}`,
+    description:
+      'An AI-powered academic research assistant that helps users discover, save, and organize scholarly papers.',
+    image: '/images/share/paper-searcher.jpg',
+  },
 ];
 
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || '';

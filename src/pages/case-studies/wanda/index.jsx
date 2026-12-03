@@ -187,7 +187,7 @@ export default function WandaCaseStudy() {
         ))}
       </CaseStudySection>
 
-      <CaseStudySection label="Reflection">
+      <CaseStudySection label="Final Thoughts">
         <h2 className="cs-heading">{reflection.title}</h2>
         <Prose text={reflection.paragraphs} />
       </CaseStudySection>
