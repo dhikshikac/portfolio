@@ -1,6 +1,6 @@
 import { hasCaseStudy } from '../pages/case-studies/caseStudyRoutes';
 
-export const projects = [
+const allProjects = [
   {
     slug: 'wolters-kluwer',
     title: 'Wolters Kluwer',
@@ -15,18 +15,17 @@ export const projects = [
     tools: ['Figma'], 
   },
   {
-    slug: 'paper-searcher',
-    title: 'PaperSearcher',
-    tags: ['PROJECT', 'WEBSITE', 'DESIGN/DEV'],
-    thumbnail: '/videos/paperSearcher-thumb.mp4',
-    poster: '/images/posters/paperSearcher-thumb.webp',
+    slug: 'ascent-pharma',
+    title: 'Ascent Pharmaceuticals',
+    tags: ['INTERNSHIP', 'DESKTOP APP', 'DEV'],
+    thumbnail: '/videos/ascentPharm-thumb.mp4',
+    poster: '/images/posters/ascentPharm-thumb.webp',
     description:
-      'An AI-powered academic research assistant that helps users discover, save, and organize scholarly papers.',
-    role: 'Designer & Developer',
-    team: '1 Designer, 4 Developers',
-    timeframe: 'Ongoing, June 2026 – Present',
-    tools: ['Figma', 'React', 'FastAPI'],
-    externalUrl: 'https://github.com/SuhaniA112/research',
+      'Built a centralized desktop application for tracking employee-issued electronics and organizational assets across departments.',
+    role: 'Developer',
+    team: '1 Project Lead, 2 Developers',
+    timeframe: '3 Months, June – August 2026',
+    tools: ['Python', 'PyQt6', 'FastAPI', 'PostgreSQL', 'Firebase'],
   },
   {
     slug: 'wanda',
@@ -42,18 +41,18 @@ export const projects = [
     tools: ['Figma'],
   },
   {
-    slug: 'ascent-pharma',
-    title: 'Ascent Pharmaceuticals',
-    tags: ['INTERNSHIP', 'DESKTOP APP', 'DEV'],
-    thumbnail: '/videos/ascentPharm-thumb.mp4',
-    poster: '/images/posters/ascentPharm-thumb.webp',
+    slug: 'paper-searcher',
+    title: 'PaperSearcher',
+    tags: ['PROJECT', 'WEBSITE', 'DESIGN/DEV'],
+    thumbnail: '/videos/paperSearcher-thumb.mp4',
+    poster: '/images/posters/paperSearcher-thumb.webp',
     description:
-      'Built a centralized desktop application for tracking employee-issued electronics and organizational assets across departments.',
-    role: 'Developer',
-    team: '1 Project Lead, 2 Developers',
-    timeframe: '3 Months, June – August 2026',
-    tools: ['Python', 'PyQt6', 'SQLite'],
-    externalUrl: 'https://github.com/dhikshikac/Ascent-Inventory',
+      'An AI-powered academic research assistant that helps users discover, save, and organize scholarly papers.',
+    role: 'Designer & Developer',
+    team: '1 Designer, 4 Developers',
+    timeframe: 'Ongoing, June 2026 – Present',
+    tools: ['Figma', 'React', 'FastAPI'],
+    externalUrl: 'https://github.com/SuhaniA112/PaperSearcher',
   },
   {
     slug: 'hudson-valley-textile',
@@ -61,7 +60,7 @@ export const projects = [
     tags: ['NON-PROFIT', 'WEBSITE', 'DESIGN'],
     thumbnail: '/videos/hvtp-thumb.mp4',
     poster: '/images/posters/hvtp-thumb.webp',
-    description: 'Designed an inventory platform for a sustainable regional wool supply chain npo.',
+    description: 'Designed an inventory platform for a sustainable regional wool supply chain nonprofit.',
     role: 'Product Designer',
     team: '1 PM, 1 Technical Lead, 3 Designers, 6 Developers',
     timeframe: '1 Semester, January – May 2026',
@@ -81,17 +80,21 @@ export const projects = [
   },
   {
     slug: 'verdant',
+    hidden: true, // off the site for now; delete this line to bring it back
     title: 'Verdant',
     tags: ['CONCEPT', 'MOBILE APP', 'DESIGN/DEV'],
     thumbnail: '/images/thumbnails/verdant-thumb.webp',
     description: 'Designed and developed a user-centered iOS sustainability app in Swift from concept to deployment.',
     role: 'Designer & Developer',
     team: '2 Designers, 1 Developer',
-    timeframe: '5 Days , June 2024',
+    timeframe: '5 Days, June 2024',
     tools: ['Figma', 'Swift'],
     externalUrl: 'https://github.com/dhikshikac/Verdant',
   },
 ];
+
+/** Every project shown on the site; set `hidden: true` to take one off. */
+export const projects = allProjects.filter((project) => !project.hidden);
 
 export function projectHasCaseStudy(project) {
   return hasCaseStudy(project.slug);

@@ -1,0 +1,60 @@
+/* PaperSearcher: closing link to the repo */
+
+.ps-link {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-gold);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.ps-link:hover {
+  opacity: 0.75;
+}
+
+/* A titled block inside a section */
+.ps-block {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ps-block + .ps-block {
+  margin-top: 16px;
+}
+
+.ps-chips-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ps-chips-intro {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.ps-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ps-chips li {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(120, 150, 190, 0.14);
+  color: var(--cs-card-heading, var(--text-primary));
+}
+
+.ps-chips--mono li {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}

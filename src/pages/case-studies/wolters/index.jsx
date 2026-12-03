@@ -291,7 +291,7 @@ export default function WoltersCaseStudy() {
         <p className="cs-figure-credit">{whereItLeads.credit}</p>
       </CaseStudySection>
 
-      <CaseStudySection label="Reflection">
+      <CaseStudySection label="Final Thoughts">
         <h2 className="cs-heading">{woltersCopy.reflection.title}</h2>
         <div className="cs-prose">
           {woltersCopy.reflection.paragraphs.map((paragraph) => (

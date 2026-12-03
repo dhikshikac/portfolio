@@ -1,4 +1,4 @@
-import { SiFigma, SiReact, SiFastapi, SiSwift, SiPython, SiQt, SiSqlite } from 'react-icons/si';
+import { SiFigma, SiReact, SiFastapi, SiSwift, SiPython, SiQt, SiSqlite, SiPostgresql, SiFirebase } from 'react-icons/si';
 import './ToolIcons.css';
 
 const TOOL_ICONS = {
@@ -9,6 +9,8 @@ const TOOL_ICONS = {
   Python: SiPython,
   PyQt6: SiQt,
   SQLite: SiSqlite,
+  PostgreSQL: SiPostgresql,
+  Firebase: SiFirebase,
 };
 
 export default function ToolIcons({ tools }) {

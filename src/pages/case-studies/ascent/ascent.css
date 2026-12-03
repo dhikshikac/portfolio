@@ -1,0 +1,353 @@
+/* Ascent: four-up grid and the architecture diagram */
+
+.cs-card-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.asc-diagram {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.asc-diagram-row {
+  display: grid;
+  align-items: stretch;
+}
+
+.asc-diagram-row {
+  grid-template-columns: var(--asc-cols, 1fr 40px 1fr 40px 1fr);
+}
+
+.asc-node {
+  padding: 18px 20px;
+  text-align: center;
+}
+
+.asc-node h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cs-card-heading);
+  margin-bottom: 4px;
+}
+
+.asc-node p {
+  font-size: 0.8rem;
+}
+
+/* Two-way link between boxes */
+.asc-arrow {
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: 100%;
+  height: 1px;
+  background: rgba(120, 150, 190, 0.6);
+}
+
+.asc-arrow::before,
+.asc-arrow::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  border: 3.5px solid transparent;
+}
+
+.asc-arrow::before {
+  left: -1px;
+  border-right-color: rgba(120, 150, 190, 0.85);
+  border-left: 0;
+}
+
+.asc-arrow::after {
+  right: -1px;
+  border-left-color: rgba(120, 150, 190, 0.85);
+  border-right: 0;
+}
+
+@media (max-width: 960px) {
+  .cs-card-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .asc-diagram-row {
+    grid-template-columns: 1fr;
+  }
+
+  .asc-diagram-row > .asc-arrow {
+    width: 1px;
+    height: 28px;
+  }
+
+  .asc-diagram-row > .asc-arrow::before {
+    top: -1px;
+    left: -3px;
+    border: 3.5px solid transparent;
+    border-bottom-color: rgba(120, 150, 190, 0.85);
+    border-top: 0;
+  }
+
+  .asc-diagram-row > .asc-arrow::after {
+    top: auto;
+    bottom: -1px;
+    left: -3px;
+    right: auto;
+    border: 3.5px solid transparent;
+    border-top-color: rgba(120, 150, 190, 0.85);
+    border-bottom: 0;
+  }
+}
+
+/* ── Data model ── */
+
+.asc-model {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.asc-table {
+  padding: 20px;
+}
+
+.asc-table h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cs-card-heading);
+  margin-bottom: 4px;
+}
+
+.asc-table .asc-table-link {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--cs-card-border);
+}
+
+/* Fields as small tags */
+.asc-table ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.asc-table li {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(120, 150, 190, 0.14);
+  color: var(--cs-card-body);
+  white-space: nowrap;
+}
+
+/* ── Interface kit: fixed to the app's own light colors ── */
+
+.asc-kit {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.asc-kit-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.asc-swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.asc-swatches li,
+.asc-type li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.asc-swatch {
+  height: 56px;
+  border-radius: 10px;
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  margin-bottom: 4px;
+}
+
+.asc-swatch-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cs-card-heading, var(--text-primary));
+}
+
+.asc-swatch-hex {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.asc-type {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.asc-type [class^='asc-type--'] {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.asc-type--label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.asc-type--body {
+  font-size: 1.1rem;
+}
+
+.asc-type--button {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.asc-window {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  overflow: hidden;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+}
+
+.asc-window-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.asc-btn {
+  border-radius: 6px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.asc-btn--primary {
+  background: #2563eb;
+  color: #f9fafb;
+}
+
+.asc-btn--ghost {
+  background: #f9fafb;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+
+.asc-btn--danger {
+  color: #dc2626;
+  border: 1px solid #dc2626;
+}
+
+.asc-row {
+  display: grid;
+  grid-template-columns: 0.8fr 0.8fr 1.4fr 1.2fr 1.4fr;
+  padding: 11px 16px;
+  align-items: center;
+}
+
+.asc-row span {
+  overflow: hidden;
+}
+
+.asc-row i {
+  display: block;
+  height: 7px;
+  width: 70%;
+  border-radius: 4px;
+  background: #d1d5db;
+}
+
+.asc-row span:nth-child(3) i {
+  width: 85%;
+}
+
+.asc-row span:nth-child(5) i {
+  width: 55%;
+}
+
+.asc-row--head {
+  border-bottom: 2px solid #e5e7eb;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #9ca3af;
+}
+
+.asc-row--alt {
+  background: #f3f4f6;
+}
+
+.asc-row--selected {
+  background: #7e9dde;
+}
+
+.asc-row--selected i {
+  background: rgba(249, 250, 251, 0.75);
+}
+
+@media (max-width: 960px) {
+  .asc-swatches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .asc-type {
+    grid-template-columns: 1fr;
+  }
+
+  .asc-window-actions {
+    justify-content: flex-start;
+  }
+
+  .cs-card-grid--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .asc-row {
+    grid-template-columns: 0.8fr 0.8fr 1.4fr 1.3fr;
+    padding: 10px 12px;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  /* No room for Notes on a phone */
+  .asc-row span:nth-child(5) {
+    display: none;
+  }
+}

@@ -185,6 +185,7 @@ export function CaseStudyHeader({
   team,
   timeline,
   skills,
+  link,
 }) {
   return (
     <header className="cs-header">
@@ -192,6 +193,16 @@ export function CaseStudyHeader({
         <div>
           <h1 className="cs-overview-name">{name}</h1>
           <p className="cs-overview-type">{type}</p>
+          {link && (
+            <a
+              className="cs-overview-link"
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {link.label} ↗
+            </a>
+          )}
         </div>
         <div className="cs-overview-text">
           {paragraphs.map((paragraph) => (
@@ -257,6 +268,7 @@ export function CaseStudyLayout({
   team,
   timeline,
   skills,
+  link,
   children,
 }) {
   const scrollProgress = useScrollProgress();
@@ -312,6 +324,7 @@ export function CaseStudyLayout({
                 team={team}
                 timeline={timeline}
                 skills={skills}
+                link={link}
               />
 
               <div className="cs-body">{children}</div>

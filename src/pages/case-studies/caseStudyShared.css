@@ -379,6 +379,23 @@
   line-height: 1.75;
 }
 
+/* Optional external link under the project name, e.g. the repo */
+.cs-overview-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--accent-gold);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+
+.cs-overview-link:hover {
+  opacity: 0.75;
+}
+
 .cs-subheading {
   font-size: 0.95rem;
   font-weight: 500;

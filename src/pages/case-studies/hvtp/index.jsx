@@ -342,7 +342,7 @@ export default function HvtpCaseStudy() {
             </div>
           </CaseStudySection>
 
-          <CaseStudySection label="Reflection">
+          <CaseStudySection label="Final Thoughts">
             <h2 className="cs-heading">{hvtpCopy.reflection.title}</h2>
             <div className="cs-prose">
               {hvtpCopy.reflection.paragraphs.map((p) => (
