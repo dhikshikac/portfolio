@@ -70,6 +70,7 @@ export const wandaCopy = {
     paragraphs: [
       'WANDA is a nonprofit building a movement of women and girls of African descent as food heroes. Its content is strong but scattered across a website, YouTube, newsletters and events, so families can’t find guidance in one place and WANDA can’t track engagement.',
       'Generic nutrition advice also treats traditional foods as something to cut out. As our client put it, soul food isn’t inherently unhealthy; preparation is what matters. Families are stuck between advice that ignores their culture and recipes that ignore their allergies.',
+      'Beyond the designs, I also took on the design engineering side and built the frontend.',
     ],
   },
 
@@ -388,6 +389,7 @@ export const wandaCopy = {
     title: 'Final Thoughts',
     paragraphs: [
       'I really enjoyed experimenting with AI tools on this project, moving from Figma Make and Claude Design to Figma Agents. But if I started again, I’d build the design system before generating anything. Our first AI screens looked like two different products because the tools had no constraints to follow. Once we had shared tokens and components, Figma Agents gave us consistent pages with far less cleanup. AI tools are only as consistent as what you give them.',
+      'Building the frontend myself pulled me into design engineering, and it changed how I think about my designs once they become code.',
       'The other lesson was designing for trust. The caregivers we spoke to distrust anything that feels like it’s selling to them, and they trust other parents asking the same questions. That shaped most of AskWANDA: a forum anchored to food instead of a social feed, Community Notes on every recipe, answers drawn from WANDA’s own content, and allergies treated as hard constraints rather than suggestions.',
     ],
   },

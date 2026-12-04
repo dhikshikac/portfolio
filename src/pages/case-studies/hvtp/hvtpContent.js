@@ -92,7 +92,7 @@ export const hvtpCopy = {
     paragraphs: [
       'HVTP tracked inventory using Google Sheets, which meant that manual data entry for intake and sales was tedious and error-prone, especially with all the different steps present throughout the buying and selling process.',
       'Additionally, internal warehouse data was disconnected from the public-facing information, requiring double the work to keep both up to date.',
-      'Our team built a custom internal inventory platform. I owned the design of the Inventory view — the core interface HVTP staff use to browse, filter, and manage wool lots — and worked alongside the other two designers on research, feature prioritization, and information architecture.',
+      'Our team built a custom internal inventory platform. I owned the design of the Inventory view — the core interface HVTP staff use to browse, filter, and manage wool lots — and worked alongside the other two designers on research, feature prioritization, and information architecture. I also took on the design engineering side and built the frontend.',
     ],
   },
   finalPrototype: {
@@ -266,7 +266,7 @@ export const hvtpCopy = {
     paragraphs: [
       'A major focus was making large collections of lots feel navigable without becoming overwhelming. Through client feedback, design critiques, and developer collaboration, we refined the experience to balance usability, familiarity, and feasibility. We were on a tight timeline, so we limited stretch goals like the farmer-facing features. The platform shipped, and HVTP staff have been using it since May 2026.',
       'This was my first major project where I owned my own designs, and I learned that applying a design process is very different from reading or hearing about it. I learned a lot about collaborating with other designers and turning real client feedback into working designs. I also learned how important the research is, and how its insights help the final design.',
-      'I do wish I had been more organized throughout. I didn’t have enough annotations or explanations for the developers, which made handoff a little complicated.',
+      'I do wish I had been more organized throughout. I didn’t have enough annotations or explanations for the developers, which made handoff a little complicated. Building the frontend myself showed me how much a clear, organized design file matters once it becomes code.',
     ],
   },
 };
