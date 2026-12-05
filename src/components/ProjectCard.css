@@ -1,46 +1,12 @@
-.project-card {
-  /* Glass: a tinted pane, a diagonal sheen, a bright top edge, and a blur
-     of the sky behind. Day mode overrides these tokens in themes.css. */
-  --pc-tint: rgba(21, 37, 53, 0.42);
-  --pc-sheen: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.09) 0%,
-    rgba(255, 255, 255, 0.02) 38%,
-    rgba(255, 255, 255, 0) 60%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  --pc-border: rgba(255, 255, 255, 0.1);
-  --pc-highlight: rgba(255, 255, 255, 0.14);
-  --pc-shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+/* Project card: a white cover with the main screen in a browser window (and
+   sometimes one detail popped out on top), then the name and one line. */
 
+.project-card {
   position: relative;
   display: block;
   width: 100%;
   align-self: start;
-  background-color: var(--pc-tint);
-  background-image: var(--pc-sheen);
-  border: 1px solid var(--pc-border);
-  border-radius: 22px;
-  padding: clamp(18px, 3vw, 24px);
   cursor: default;
-  box-shadow: var(--pc-shadow);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  transition:
-    box-shadow var(--transition),
-    border-color var(--transition),
-    transform var(--transition);
-}
-
-/* Top-edge highlight lives on its own layer so hover and the pinned
-   twinkle can animate box-shadow without losing it */
-.project-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 1px 0 var(--pc-highlight);
-  pointer-events: none;
 }
 
 .project-card__link {
@@ -50,186 +16,266 @@
   text-decoration: none;
 }
 
-.project-card:hover,
-.project-card:focus-visible,
-.project-card__link:hover .project-card,
-.project-card__link:focus-visible .project-card {
-  border-color: var(--accent-purple);
-  box-shadow:
-    0 0 0 1px rgba(200, 184, 255, 0.4),
-    0 12px 40px rgba(200, 184, 255, 0.22);
-  transform: translateY(-2px);
-}
+/* ── Cover ── */
 
-.project-card__image-wrap {
+.project-card__cover {
   position: relative;
-  margin-bottom: 20px;
-}
-
-.project-card__media {
-  position: relative;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 14px;
-  /* One frame for every card, matched to most thumbnails (16:10). Designs
-     with another shape fit inside it rather than being cropped. */
-  aspect-ratio: 16 / 10;
-  /* The thumbnails are light UIs, so white margins blend in */
+  border-radius: 22px;
+  /* Transparent until pinned (WorkPage.css) or hovered */
+  border: 1px solid transparent;
+  background: #fff;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.project-card__link:hover .project-card__cover,
+.project-card__link:focus-visible .project-card__cover {
+  border-color: rgba(127, 143, 201, 0.45);
+}
+
+.project-card__window {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.05),
+    0 18px 48px rgba(28, 38, 51, 0.14);
+  /* Grows a little from its top edge on hover */
+  transform-origin: 50% 0;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card__window-bar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: clamp(14px, 1.6vw, 20px);
+  padding: 0 clamp(7px, 0.9vw, 10px);
+  background: #f6f6f7;
+  border-bottom: 1px solid #e7e8eb;
+}
+
+.project-card__window-bar i {
+  display: block;
+  width: clamp(5px, 0.55vw, 7px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.project-card__window-bar i:nth-child(1) {
+  background: #ff5f57;
+}
+.project-card__window-bar i:nth-child(2) {
+  background: #febc2e;
+}
+.project-card__window-bar i:nth-child(3) {
+  background: #28c840;
+}
+
+.project-card__screen {
+  display: block;
+  width: 100%;
+}
+
+.project-card__pop {
+  position: absolute;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgba(28, 38, 51, 0.06),
+    0 22px 50px rgba(28, 38, 51, 0.18);
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 700ms ease;
+}
+
+.project-card__pop img {
+  display: block;
+  width: 100%;
+}
+
+.project-card__link:hover .project-card__window,
+.project-card__link:focus-visible .project-card__window {
+  transform: scale(1.04);
+}
+
+.project-card__link:hover .project-card__pop,
+.project-card__link:focus-visible .project-card__pop {
+  transform: translateY(-6px);
+  box-shadow:
+    0 2px 6px rgba(28, 38, 51, 0.06),
+    0 30px 60px rgba(28, 38, 51, 0.22);
+}
+
+/* Phone screens in a thin iPhone frame, overlapping like a stack */
+.project-card__phone {
+  position: absolute;
+  aspect-ratio: 720 / 1560;
+  padding: max(2px, 0.45%);
+  border-radius: 15% / 7%;
+  background: #16171a;
+  box-shadow:
+    0 2px 6px rgba(28, 38, 51, 0.1),
+    0 22px 50px rgba(28, 38, 51, 0.2);
+  transition:
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 700ms ease;
+}
+
+.project-card__phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* White status-bar strip, so the notch sits above the design, not on it */
+  padding-top: 13%;
+  border-radius: 14% / 6.5%;
   background: #fff;
 }
 
-.project-card__image {
+.project-card__phone-screen img {
+  display: block;
+  width: 100%;
+}
+
+.project-card__phone-island {
+  position: absolute;
+  z-index: 1;
+  top: 1.8%;
+  left: 50%;
+  width: 30%;
+  height: 3.4%;
+  border-radius: 999px;
+  background: #16171a;
+  transform: translateX(-50%);
+}
+
+.project-card__link:hover .project-card__phone,
+.project-card__link:focus-visible .project-card__phone {
+  transform: translateY(-6px);
+  box-shadow:
+    0 2px 6px rgba(28, 38, 51, 0.1),
+    0 30px 60px rgba(28, 38, 51, 0.24);
+}
+
+/* A cover that is one picture, like a logo */
+.project-card__cover-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translateY(var(--cover-shift, 0%));
+  transform-origin: 50% 36%;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card__link:hover .project-card__cover-image,
+.project-card__link:focus-visible .project-card__cover-image {
+  transform: translateY(var(--cover-shift, 0%)) scale(1.04);
+}
+
+/* Projects without a window cover keep their thumbnail, fitted inside */
+.project-card__cover-media {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  object-position: center;
   display: block;
 }
 
-.project-card__media video.project-card__image {
+.project-card__cover video.project-card__cover-media {
   pointer-events: none;
 }
 
-
-.project-card__tools {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  z-index: 1;
-}
+/* ── Text ── */
 
 .project-card__body {
-  padding: 0;
   display: flex;
   flex-direction: column;
+  padding-top: 18px;
+}
+
+.project-card__kicker {
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .project-card__header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 2.6rem;
-  margin-bottom: 10px;
+  gap: 14px;
 }
 
 .project-card__title {
-  font-size: 0.95rem;
-  font-weight: 400;
-  color: var(--text-primary);
-  /* Long titles wrap within their own column instead of bumping the tags
-     down to a second row, which would make the card taller than its peers. */
   flex: 1 1 auto;
   min-width: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--text-primary);
   overflow-wrap: break-word;
 }
 
-.project-card__tags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+.project-card__pill {
   flex-shrink: 0;
+  padding: 5px 13px;
+  border: 1px solid color-mix(in srgb, var(--text-primary) 35%, transparent);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: var(--text-primary);
 }
 
 .project-card__description {
-  font-size: 0.78rem;
-  color: var(--text-primary);
-  line-height: 1.55;
-  opacity: 0.92;
-  min-height: calc(2 * 1.55em);
-}
-
-.project-card__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 0;
-  padding-top: 0;
-  border-top: 1px solid transparent;
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition:
-    max-height 320ms ease,
-    opacity 280ms ease,
-    margin-top 280ms ease,
-    padding-top 280ms ease,
-    border-color 280ms ease;
-}
-
-.project-card:hover .project-card__meta,
-.project-card:focus-visible .project-card__meta,
-.project-card__link:hover .project-card .project-card__meta,
-.project-card__link:focus-visible .project-card .project-card__meta {
-  max-height: 160px;
-  opacity: 1;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top-color: var(--border-subtle);
-}
-
-.project-card__meta-row {
-  display: grid;
-  grid-template-columns: 88px 1fr;
-  gap: 12px;
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-}
-
-.project-card__meta-row dt {
-  color: var(--accent-gold);
-  text-transform: uppercase;
-}
-
-.project-card__meta-row dd {
-  color: var(--text-primary);
-  line-height: 1.45;
+  max-width: 92%;
+  margin-top: 7px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card__meta {
+  .project-card__window,
+  .project-card__pop,
+  .project-card__phone,
+  .project-card__cover-image {
     transition: none;
   }
 }
 
-@media (hover: none) {
-  .project-card:focus-within .project-card__meta,
-  .project-card:active .project-card__meta {
-    max-height: 160px;
-    opacity: 1;
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top-color: var(--border-subtle);
-  }
-}
-
 @media (max-width: 768px) {
-  .project-card {
-    border-radius: 20px;
-    padding: 18px;
+  .project-card__cover {
+    border-radius: 18px;
   }
 
-  .project-card__media {
-    border-radius: 12px;
+  .project-card__window,
+  .project-card__pop {
+    border-radius: 7px;
   }
 
-  /* Narrow cards can't fit title and tags side by side — the title would be
-     squeezed to a sliver and break mid-word. Stack them instead. */
-  .project-card__header {
-    flex-wrap: wrap;
-    min-height: 0;
+  .project-card__body {
+    padding-top: 14px;
   }
 
-  .project-card__title {
-    flex: 1 1 100%;
-  }
-
-  .project-card__image-wrap {
-    margin-bottom: 16px;
-  }
-
-  .project-card__meta {
-    display: none;
+  .project-card__description {
+    max-width: none;
   }
 }

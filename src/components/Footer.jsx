@@ -4,12 +4,15 @@ const FOOTER_LINKS = [
   { label: 'Email', href: 'mailto:dhikshika.cherivirala@gmail.com' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/dhikshika-cherivirala/' },
   { label: 'GitHub', href: 'https://github.com/dhikshikac' },
-  { label: 'Resume', href: 'https://drive.google.com/file/d/1yJ01fCLhWqDKexab-v_iCCJAPCl25mcr/view' },
 ];
 
 export default function Footer() {
   return (
     <footer className="footer">
+      {/* Floats just above the footer's dividing line */}
+      <button type="button" className="footer__top" onClick={() => window.scrollTo({ top: 0 })}>
+        <span aria-hidden="true">↑</span> Back to top
+      </button>
       <div className="footer__inner">
         <div className="footer__left">
           <p className="footer__thanks">✦ Thanks for stopping by ✦</p>

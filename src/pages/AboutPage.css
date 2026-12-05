@@ -1,7 +1,8 @@
 .about-page {
-  max-width: var(--page-max);
+  /* Same column as the Work page and nav (--site-width in index.css) */
+  width: var(--site-width);
   margin: 0 auto;
-  padding: 48px clamp(20px, 5vw, 48px) 0;
+  padding: 48px 0 0;
 }
 
 /* ── Hero ── */
@@ -148,6 +149,79 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 48px;
+}
+
+/* ── Experience: one company per row, divided by hairlines ── */
+
+.about-experience {
+  margin-bottom: 100px;
+}
+
+.about-experience__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.about-experience__list li {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.about-experience__row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) minmax(0, 1.2fr) 8em;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.about-experience__logo {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.about-experience__company {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.about-experience__role {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.about-experience__date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Zero width so the hidden arrow never pushes a long name onto a new line */
+a.about-experience__row .about-experience__company::after {
+  content: '\00a0↗';
+  display: inline-block;
+  width: 0;
+  white-space: nowrap;
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+a.about-experience__row:hover .about-experience__company::after,
+a.about-experience__row:focus-visible .about-experience__company::after {
+  opacity: 0.6;
 }
 
 .about-communities {
@@ -495,6 +569,26 @@
 
   .about-communities {
     margin-bottom: 64px;
+  }
+
+  .about-experience {
+    margin-bottom: 64px;
+  }
+
+  .about-experience__row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 4px 14px;
+    padding: 16px 0;
+  }
+
+  .about-experience__logo {
+    grid-row: 1 / span 2;
+  }
+
+  .about-experience__role {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    font-size: 0.9rem;
   }
 
   .about-section-title {

@@ -20,6 +20,7 @@ export default function WoltersCaseStudy() {
       ariaLabel={`${woltersMeta.title} case study`}
       logo={images.wkLogo}
       cover={images.hero}
+      coverFull
       heroTitle="Wolters Kluwer"
       overviewName={woltersMeta.title}
       overviewType={woltersMeta.subtitle}

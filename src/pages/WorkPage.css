@@ -24,6 +24,9 @@
 }
 
 .work-page__content {
+  /* Hero and projects share one column, wider than the page default */
+  width: var(--site-width);
+  margin-left: calc((100% - var(--site-width)) / 2);
   position: relative;
   z-index: 1;
   pointer-events: none;
@@ -37,8 +40,8 @@
 
 .work-hero {
   position: relative;
-  padding: clamp(18px, 4vh, 44px) 0 clamp(24px, 5vh, 52px);
-  margin-bottom: clamp(28px, 4vw, 44px);
+  padding: clamp(18px, 4vh, 44px) 0 clamp(8px, 2vh, 20px);
+  margin-bottom: clamp(8px, 1.5vw, 16px);
   /* The section runs full width and sits above the sky, so left as a hit
      target its empty right half would swallow every constellation hover.
      Only the text block itself needs to catch the pointer. */
@@ -222,13 +225,15 @@
 }
 
 .work-grid {
+  --work-gap-x: clamp(32px, 3.5vw, 56px);
+  --work-gap-y: clamp(56px, 6vw, 96px);
   padding-bottom: 40px;
 }
 
 /* ── Pinned case studies ── */
 
 .work-pinned {
-  margin-bottom: clamp(40px, 6vw, 64px);
+  margin-bottom: var(--work-gap-y);
 }
 
 .work-pinned__header {
@@ -257,19 +262,15 @@
 .work-pinned__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: var(--work-gap-y) var(--work-gap-x);
 }
 
-/* Pink rather than the grid's purple, so pinned reads as a different tier. */
-.work-pinned__item .project-card {
+/* Pinned covers get a pink outline, so pinned reads as a different tier. */
+.work-pinned__item .project-card__cover {
   border-color: rgba(255, 107, 157, 0.35);
-  background-image:
-    linear-gradient(180deg, rgba(255, 107, 157, 0.07), transparent 180px),
-    var(--pc-sheen);
 }
 
-.work-pinned__item .project-card:hover,
-.work-pinned__item .project-card__link:hover .project-card {
+.work-pinned__item .project-card__link:hover .project-card__cover {
   border-color: var(--accent-pink);
   box-shadow:
     0 0 0 1px rgba(255, 107, 157, 0.45),
@@ -305,20 +306,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .work-pinned__item .project-card {
+  .work-pinned__item .project-card__cover {
     animation: work-pinned-twinkle 4.2s ease-in-out infinite;
   }
 
   /* Offset the second card so the pair never pulses in lockstep. */
-  .work-pinned__item:nth-child(2) .project-card {
+  .work-pinned__item:nth-child(2) .project-card__cover {
     animation-duration: 5.6s;
     animation-delay: 1.4s;
   }
 
   /* Drop the animation entirely on hover — merely pausing it would freeze
      the border mid-twinkle and keep overriding the solid hover treatment. */
-  .work-pinned__item .project-card:hover,
-  .work-pinned__item .project-card__link:hover .project-card {
+  .work-pinned__item .project-card__link:hover .project-card__cover {
     animation: none;
   }
 
@@ -328,22 +328,10 @@
   }
 }
 
-.work-grid__columns {
-  display: flex;
-  align-items: flex-start;
-  gap: 24px;
-}
-
-.work-grid__column {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.work-grid__stack {
-  display: none;
+.work-grid__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--work-gap-y) var(--work-gap-x);
 }
 
 @media (max-width: 768px) {
@@ -354,7 +342,7 @@
   .work-hero {
     min-height: auto;
     padding-top: 8px;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
   }
 
   .work-hero__title {
@@ -380,16 +368,11 @@
 
   .work-pinned__grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 44px;
   }
 
-  .work-grid__columns {
-    display: none;
-  }
-
-  .work-grid__stack {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
+  .work-grid__list {
+    grid-template-columns: 1fr;
+    gap: 44px;
   }
 }
