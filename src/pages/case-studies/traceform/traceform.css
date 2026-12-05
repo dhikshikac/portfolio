@@ -1,0 +1,467 @@
+/* Traceform: concept cards, results chart and evaluation outputs */
+
+.tf-concept {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tf-concept .cs-card {
+  flex: 1;
+}
+
+/* Tall pages: keep the pair from filling the whole screen */
+/* Template change: note, then before and after, all in one row */
+.tf-template-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start;
+}
+
+/* On wide screens the images end where the text does: the figures add no
+   height of their own (contain: size), stretch to the row, and crop from the top */
+@media (min-width: 961px) {
+  .tf-template-row {
+    align-items: stretch;
+  }
+
+  .tf-template-row .cs-figure {
+    contain: size;
+    min-height: 0;
+  }
+
+  .tf-template-row .cs-zoom-trigger,
+  .tf-template-row .cs-figure img {
+    height: 100%;
+  }
+
+  .tf-template-row .cs-figure img {
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+@media (max-width: 960px) {
+  .tf-template-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tf-template-row > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .tf-template-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Results ── */
+
+.tf-results {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.tf-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.tf-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tf-legend li::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--tf-bar-color);
+}
+
+.tf-legend--a,
+.tf-bar--a {
+  --tf-bar-color: var(--accent-purple);
+}
+
+.tf-legend--b,
+.tf-bar--b {
+  --tf-bar-color: rgba(160, 190, 225, 0.4);
+}
+
+.tf-bars {
+  margin: 0;
+}
+
+/* One measure per row: name, statement and note on the left, bars on the right */
+.tf-bar-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(20px, 4vw, 48px);
+  align-content: start;
+  padding: 20px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tf-bar-group:last-child {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tf-bar-group > * {
+  grid-column: 1;
+}
+
+.tf-bar-group dt {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tf-bar-group > .tf-bar-pair {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.tf-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.2em;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.tf-bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(160, 190, 225, 0.1);
+  overflow: hidden;
+}
+
+.tf-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tf-bar-color);
+}
+
+.tf-bar-value {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.tf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ── Evaluation outputs: small phone screens, shown near their real size ── */
+
+.tf-outputs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.tf-outputs-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 48px;
+}
+
+.tf-outputs-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.tf-outputs-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tf-phones {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.tf-phones img {
+  display: block;
+  height: clamp(170px, 24vw, 250px);
+  width: auto;
+  border-radius: 10px;
+  background: var(--surface-white);
+}
+
+@media (max-width: 768px) {
+  .tf-bar-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tf-bar-group > .tf-bar-pair {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 10px 0 4px;
+  }
+}
+
+/* ── Planned pages, in order ── */
+
+.tf-page-list {
+  list-style: decimal;
+}
+
+.tf-page-list strong {
+  font-weight: 600;
+}
+
+/* ── Background: findings led by a big number ── */
+
+.tf-findings {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tf-finding {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: clamp(16px, 4vw, 48px);
+  padding: 26px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tf-finding:last-child {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tf-finding-stat {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent-purple);
+}
+
+.tf-finding-stat span {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.tf-finding-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tf-finding-text {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.tf-finding-source {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.tf-finding-source cite {
+  font-style: italic;
+}
+
+.tf-finding-led {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+}
+
+/* ── Screens side by side: each grows by its aspect ratio, so heights match ── */
+
+.tf-pair {
+  display: flex;
+  gap: clamp(14px, 2vw, 22px);
+  align-items: flex-start;
+}
+
+.tf-pair-item {
+  flex: var(--tf-ratio) 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Close-ups next to a full page take less of the row */
+.tf-pair-item--detail {
+  flex-grow: calc(var(--tf-ratio) * 0.55);
+}
+
+.tf-pair-item > .cs-figure {
+  width: 100%;
+  margin: 0;
+}
+
+.tf-pair-caption h3 {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tf-pair-caption p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+/* Takeaway under each pair of bars */
+.tf-bar-statement {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.tf-bar-statement-scores {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tf-bar-note {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+/* ── Notes from the evaluation ── */
+
+.tf-voices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tf-voices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 44px);
+}
+
+.tf-voices-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tf-voices-group h3 {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border-subtle);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tf-voices-group:first-child h3 {
+  border-bottom-color: var(--accent-purple);
+}
+
+.tf-voice {
+  margin: 0;
+}
+
+.tf-voice blockquote {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.tf-voice figcaption {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.tf-self-star {
+  margin-left: 4px;
+  font-size: 0.6rem;
+  color: var(--accent-gold);
+}
+
+.tf-theme-led {
+  margin-top: 10px;
+}
+
+.tf-video-caption {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .tf-finding,
+  .tf-voices-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tf-finding {
+    gap: 12px;
+  }
+
+  .tf-pair {
+    flex-direction: column;
+  }
+
+  .tf-pair-item {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* Walkthrough: the recording has square corners, so round all four evenly
+   and trim its 1px window edge */
+.tf-window video {
+  clip-path: inset(1px round 12px);
+}
