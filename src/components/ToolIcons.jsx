@@ -1,4 +1,18 @@
-import { SiFigma, SiReact, SiFastapi, SiSwift, SiPython, SiQt, SiSqlite, SiPostgresql, SiFirebase } from 'react-icons/si';
+import {
+  SiFigma,
+  SiReact,
+  SiFastapi,
+  SiSwift,
+  SiPython,
+  SiQt,
+  SiSqlite,
+  SiPostgresql,
+  SiFirebase,
+  SiClaude,
+  SiJavascript,
+  SiNodedotjs,
+  SiGooglegemini,
+} from 'react-icons/si';
 import './ToolIcons.css';
 
 const TOOL_ICONS = {
@@ -11,6 +25,10 @@ const TOOL_ICONS = {
   SQLite: SiSqlite,
   PostgreSQL: SiPostgresql,
   Firebase: SiFirebase,
+  'Claude Code': SiClaude,
+  JavaScript: SiJavascript,
+  'Node.js': SiNodedotjs,
+  'Gemini API': SiGooglegemini,
 };
 
 export default function ToolIcons({ tools }) {

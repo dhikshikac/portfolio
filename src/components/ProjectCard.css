@@ -70,8 +70,11 @@
   position: relative;
   overflow: hidden;
   border-radius: 14px;
+  /* One frame for every card, matched to most thumbnails (16:10). Designs
+     with another shape fit inside it rather than being cropped. */
   aspect-ratio: 16 / 10;
-  background: #c4c4c4;
+  /* The thumbnails are light UIs, so white margins blend in */
+  background: #fff;
 }
 
 .project-card__image {
@@ -79,26 +82,15 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   display: block;
-  /* The thumbnail recordings carry a few pixels of the app window's own
-     edge (dark border lines, a stray white strip). A slight zoom keeps
-     those outside the rounded frame. */
-  transform: scale(1.025);
-  transition: transform var(--transition);
 }
 
 .project-card__media video.project-card__image {
   pointer-events: none;
 }
 
-.project-card:hover .project-card__image,
-.project-card:focus-visible .project-card__image,
-.project-card__link:hover .project-card .project-card__image,
-.project-card__link:focus-visible .project-card .project-card__image {
-  transform: scale(1.05);
-}
 
 .project-card__tools {
   position: absolute;

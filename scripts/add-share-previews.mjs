@@ -58,6 +58,13 @@ const pages = [
       'An AI-powered academic research assistant that helps users discover, save, and organize scholarly papers.',
     image: '/images/share/paper-searcher.jpg',
   },
+  {
+    route: 'work/traceform',
+    title: `Traceform | ${NAME}`,
+    description:
+      'An AI design tool that grounds every design decision in the designer’s own research.',
+    image: '/images/share/traceform.jpg',
+  },
 ];
 
 const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || '';

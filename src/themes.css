@@ -166,10 +166,6 @@
 [data-theme='day'] .project-card__link:hover .project-card {
   box-shadow: 0 0 0 1px #7f8fc966, 0 16px 40px rgba(43, 61, 82, 0.14);
 }
-[data-theme='day'] .project-card__media {
-  background: #e4ebf2;
-}
-
 [data-theme='day'] .work-pinned__item .project-card {
   border-color: #e0789c4d;
   background-image:

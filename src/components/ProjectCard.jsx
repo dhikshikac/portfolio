@@ -37,7 +37,10 @@ export default function ProjectCard({ project }) {
   const card = (
     <article className={cardClassName}>
       <div className="project-card__image-wrap">
-        <div className="project-card__media">
+        <div
+          className="project-card__media"
+          style={project.thumbnailRatio ? { aspectRatio: project.thumbnailRatio } : undefined}
+        >
           {useVideo ? (
             <LazyVideo
               src={project.thumbnail}

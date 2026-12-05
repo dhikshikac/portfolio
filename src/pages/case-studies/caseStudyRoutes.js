@@ -8,6 +8,7 @@ const CASE_STUDY_SLUGS = new Set([
   'wanda',
   'ascent-pharma',
   'paper-searcher',
+  'traceform',
 ]);
 
 const caseStudies = {
@@ -17,6 +18,7 @@ const caseStudies = {
   wanda: lazy(() => import('./wanda/index')),
   'ascent-pharma': lazy(() => import('./ascent/index')),
   'paper-searcher': lazy(() => import('./paper/index')),
+  traceform: lazy(() => import('./traceform/index')),
 };
 
 export function hasCaseStudy(slug) {
