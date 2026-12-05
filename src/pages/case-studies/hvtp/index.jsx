@@ -12,6 +12,7 @@ export default function HvtpCaseStudy() {
       ariaLabel={`${hvtpMeta.title} case study`}
       logo={hvtpAssets.logo}
       cover="/images/posters/hvtp-thumb.webp"
+      coverFull
       heroTitle={hvtpMeta.title}
       overviewName={hvtpMeta.shortTitle}
       overviewType={hvtpMeta.subtitle}

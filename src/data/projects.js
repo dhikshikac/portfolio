@@ -4,6 +4,11 @@ import { hasCaseStudy } from '../pages/case-studies/caseStudyRoutes';
 const allProjects = [
   {
     slug: 'traceform',
+    cover: {
+      screen: '/images/covers/traceform-review.webp',
+      window: { left: '7%', top: '9%', width: '74%' },
+      pop: { src: '/images/covers/traceform-audit.webp', right: '5%', bottom: '-6%', width: '31%' },
+    },
     title: 'Traceform',
     tags: ['PROJECT', 'WEBSITE', 'DESIGN/DEV'],
     thumbnail: '/videos/traceform-thumb.mp4',
@@ -18,6 +23,10 @@ const allProjects = [
   },
   {
     slug: 'paper-searcher',
+    cover: {
+      screen: '/images/covers/papersearcher-project.webp',
+      window: { left: '10%', top: '9%', width: '80%' },
+    },
     title: 'PaperSearcher',
     tags: ['PROJECT', 'WEBSITE', 'DESIGN/DEV'],
     thumbnail: '/videos/paperSearcher-thumb.mp4',
@@ -32,6 +41,11 @@ const allProjects = [
   },
   {
     slug: 'wanda',
+    cover: {
+      screen: '/images/covers/wanda-community.webp',
+      window: { left: '17%', top: '9%', width: '76%' },
+      pop: { src: '/images/covers/wanda-profiles.webp', left: '5%', bottom: '8%', width: '34%' },
+    },
     title: 'WANDA - Cultural Chatbot',
     tags: ['NON-PROFIT', 'WEBSITE', 'DESIGN'],
     thumbnail: '/videos/wanda-thumb.mp4',
@@ -45,6 +59,8 @@ const allProjects = [
   },
   {
     slug: 'ascent-pharma',
+    // The case study hero as is, nudged down so the logo sits in the middle
+    cover: { image: '/images/covers/ascent-hero.webp', shift: '14%' },
     title: 'Ascent Pharmaceuticals',
     tags: ['INTERNSHIP', 'DESKTOP APP', 'DEV'],
     thumbnail: '/videos/ascentPharm-thumb.mp4',
@@ -58,6 +74,11 @@ const allProjects = [
   },
   {
     slug: 'wolters-kluwer',
+    cover: {
+      screen: '/images/covers/wolters-building.webp',
+      window: { left: '6%', top: '9%', width: '72%' },
+      pop: { src: '/images/covers/wolters-ask.webp', right: '4%', bottom: '7%', width: '40%' },
+    },
     title: 'Wolters Kluwer',
     tags: ['CONTRACT', 'WEBSITE', 'DESIGN'],
     thumbnail: '/videos/wolters-thumb.mp4',
@@ -71,6 +92,10 @@ const allProjects = [
   },
   {
     slug: 'hudson-valley-textile',
+    cover: {
+      screen: '/images/covers/hvtp-table.webp',
+      window: { left: '10%', top: '9%', width: '80%' },
+    },
     title: 'Hudson Valley Textile Project',
     tags: ['NON-PROFIT', 'WEBSITE', 'DESIGN'],
     thumbnail: '/videos/hvtp-thumb.mp4',
@@ -83,6 +108,18 @@ const allProjects = [
   },
   {
     slug: 'connectu',
+    cover: {
+      phones: [
+        {
+          src: '/images/covers/connectu-feed.webp',
+          style: { left: '22%', top: '8%', height: '112%' },
+        },
+        {
+          src: '/images/covers/connectu-albums.webp',
+          style: { left: '49%', top: '28%', height: '112%' },
+        },
+      ],
+    },
     title: 'ConnectU',
     tags: ['CONCEPT', 'MOBILE APP', 'DESIGN'],
     thumbnail: '/videos/connectU-thumb.mp4',

@@ -114,11 +114,13 @@ function useScrollProgress() {
  * Intro banner: the project's card poster, inset and rounded. The info card
  * below overlaps its lower edge, so no text sits on the image itself.
  */
-export function CaseStudyHero({ cover }) {
+export function CaseStudyHero({ cover, coverFull = false }) {
   if (!cover) return null;
 
   return (
-    <div className="cs-hero">
+    // coverFull: show the whole screenshot at its own shape, unzoomed, for
+    // covers whose content runs right to the edges
+    <div className={`cs-hero${coverFull ? ' cs-hero--full' : ''}`}>
       {/* The frame clips the slightly zoomed cover, so edges baked into
           the screenshot stay hidden while the rounded corners and shadow
           stay put. */}
@@ -192,7 +194,14 @@ export function CaseStudyHeader({
       <div className="cs-overview">
         <div>
           <h1 className="cs-overview-name">{name}</h1>
-          <p className="cs-overview-type">{type}</p>
+          {/* "Web App · AI Design Tool" reads as two lines, not a stray wrap */}
+          <p className="cs-overview-type">
+            {type.split(' · ').map((part) => (
+              <span key={part} className="cs-overview-type-line">
+                {part}
+              </span>
+            ))}
+          </p>
           {link && (
             <a
               className="cs-overview-link"
@@ -261,6 +270,7 @@ export function CaseStudyLayout({
   ariaLabel,
   heroTitle,
   cover,
+  coverFull,
   overviewName,
   overviewType,
   overviewParagraphs,
@@ -313,7 +323,7 @@ export function CaseStudyLayout({
                 It is fixed-positioned, so visual order is unaffected. */}
             <CaseStudySideNav sections={sections} activeId={activeId} />
 
-            <CaseStudyHero cover={cover} />
+            <CaseStudyHero cover={cover} coverFull={coverFull} />
 
             <article className="cs-container">
               <CaseStudyHeader

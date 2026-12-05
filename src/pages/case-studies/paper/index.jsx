@@ -83,7 +83,8 @@ export default function PaperSearcherCaseStudy() {
   return (
     <CaseStudyLayout
       ariaLabel={`${paperMeta.title} case study`}
-      cover={images.hero}
+      cover={images.mindMap}
+      coverFull
       heroTitle={paperMeta.title}
       overviewName={paperMeta.title}
       overviewType={paperMeta.subtitle}

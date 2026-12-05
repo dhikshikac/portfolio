@@ -53,15 +53,17 @@
 /* ── Page shell ── */
 
 .cs-container {
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 32px clamp(20px, 5vw, 48px) 0;
+  /* Same edges as the nav and the Work page (--site-width in index.css),
+     except where both sides step in to clear the contents panel */
+  margin-left: max(calc((100% - var(--site-width)) / 2), var(--cs-sidenav-space, 0px));
+  margin-right: max(calc((100% - var(--site-width)) / 2), var(--cs-sidenav-space, 0px));
+  padding: 32px 0 0;
 }
 
 /* The info card overlaps the cover, so the container pulls up into it. */
 .cs-hero + .cs-container {
   padding-top: 0;
-  margin-top: clamp(-200px, -14vw, -88px);
+  margin-top: clamp(-150px, -9vw, -60px);
 }
 
 /* ── Hero banner ── */
@@ -69,13 +71,14 @@
 /* The cover floats inset and rounded; the info card below overlaps its
    lower edge, so nothing is printed on the image itself. */
 .cs-hero {
-  width: 100%;
-  max-width: var(--page-max);
-  margin: 0 auto;
-  padding: 0 clamp(20px, 5vw, 48px);
+  margin-left: max(calc((100% - var(--site-width)) / 2), var(--cs-sidenav-space, 0px));
+  margin-right: max(calc((100% - var(--site-width)) / 2), var(--cs-sidenav-space, 0px));
 }
 
 .cs-hero-frame {
+  /* Narrower than the info card below, so the card's sides reach past it */
+  width: 78%;
+  margin: 0 auto;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   border-radius: 20px;
@@ -94,13 +97,30 @@
   transform-origin: center top;
 }
 
+/* Whole screenshot, its own shape, no zoom */
+.cs-hero--full .cs-hero-frame {
+  aspect-ratio: auto;
+}
+
+.cs-hero--full .cs-hero-cover {
+  height: auto;
+  transform: none;
+}
+
 /* ── Header / overview card ── */
+
+.cs-overview-type-line {
+  display: block;
+  white-space: nowrap;
+}
 
 .cs-header {
   position: relative;
   z-index: 2;
   margin-bottom: clamp(40px, 6vw, 72px);
   padding: clamp(32px, 4vw, 48px);
+  /* Less room above the name than around the rest */
+  padding-top: clamp(22px, 2.2vw, 30px);
   border: 1px solid var(--glass-border);
   border-radius: 24px;
   background: var(--glass-sheen), var(--glass-tint-header);
@@ -315,15 +335,15 @@
   flex-shrink: 0;
 }
 
-/* Only float the nav once there is gutter room beside the cover image;
-   below this the section headers carry the labelling on their own. */
+/* The full contents panel floats in the left margin; both sides of the
+   page step in to clear it, so the content stays centred. */
 @media (min-width: 1280px) {
   .cs-sidenav {
     display: block;
   }
 
   .cs {
-    padding-left: 248px;
+    --cs-sidenav-space: 248px;
   }
 }
 
@@ -341,7 +361,7 @@
   }
 
   .cs {
-    padding-left: 200px;
+    --cs-sidenav-space: 200px;
   }
 }
 
@@ -1138,6 +1158,7 @@
   }
 
   .cs-hero-frame {
+    width: 90%;
     aspect-ratio: 4 / 3;
     border-radius: 14px;
   }

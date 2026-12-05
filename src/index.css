@@ -46,6 +46,8 @@
   --font-accent: 'Instrument Serif', Georgia, serif;
   --transition: 200ms ease;
   --page-max: 1200px;
+  /* Shared column for the Work page and the nav, so their edges line up */
+  --site-width: min(1360px, calc(100vw - 2 * clamp(20px, 6vw, 96px)));
   --nav-height: 96px;
 }
 

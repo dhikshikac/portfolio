@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ImageLoadSequenceProvider,
   SequentialImage,
@@ -11,6 +12,51 @@ const ABOUT_HERO_SRC = '/images/about/about-800.webp';
 const ABOUT_HERO_SRCSET =
   '/images/about/about-480.webp 480w, /images/about/about-800.webp 800w, /images/about/about.webp 1200w';
 const ABOUT_HERO_SIZES = '(max-width: 768px) 90vw, 288px';
+
+// From the resume; rows with a case study link to it
+const LOGOS = '/images/about/experience/';
+const EXPERIENCES = [
+  {
+    company: 'Dell',
+    logo: `${LOGOS}dell.svg`,
+    role: 'Product Design Consultant',
+    date: 'Fall 2026',
+  },
+  {
+    company: 'WANDA',
+    logo: `${LOGOS}wanda.webp`,
+    role: 'Designer Engineer',
+    date: 'Fall 2026',
+    slug: 'wanda',
+  },
+  {
+    company: 'Ascent Pharmaceuticals',
+    logo: `${LOGOS}ascent.webp`,
+    role: 'Software Engineering Intern',
+    date: 'Summer 2026',
+    slug: 'ascent-pharma',
+  },
+  {
+    company: 'Develop For Good',
+    logo: `${LOGOS}develop-for-good.webp`,
+    role: 'Product Designer',
+    date: 'Summer 2026',
+  },
+  {
+    company: 'Hudson Valley Textile Project',
+    logo: `${LOGOS}hvtp.webp`,
+    role: 'Product Designer',
+    date: 'Spring 2026',
+    slug: 'hudson-valley-textile',
+  },
+  {
+    company: 'Wolters Kluwer',
+    logo: `${LOGOS}wolters-kluwer.svg`,
+    role: 'Product Design Consultant',
+    date: 'Spring 2026',
+    slug: 'wolters-kluwer',
+  },
+];
 
 const COMMUNITIES = [
   {
@@ -78,7 +124,7 @@ export default function AboutPage() {
     <div className="about-page">
       <section className="about-hero">
         <div className="about-hero__left">
-          <h1 className="about-hero__title">HI! I'M DHIKSHIKA!</h1>
+          <h1 className="about-hero__title">Hi, I'm Dhikshika!</h1>
           <p className="about-hero__location">
             📍 LONG ISLAND, NY &nbsp;✦&nbsp; CS @ CORNELL UNIVERSITY
           </p>
@@ -146,6 +192,35 @@ export default function AboutPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="about-experience" aria-labelledby="about-experience-title">
+        <h2 id="about-experience-title" className="about-section-title">
+          ✦ EXPERIENCE
+        </h2>
+        <ul className="about-experience__list">
+          {EXPERIENCES.map(({ company, logo, role, date, slug }) => {
+            const row = (
+              <>
+                <img className="about-experience__logo" src={logo} alt="" loading="lazy" />
+                <span className="about-experience__company">{company}</span>
+                <span className="about-experience__role">{role}</span>
+                <span className="about-experience__date">{date}</span>
+              </>
+            );
+            return (
+              <li key={company}>
+                {slug ? (
+                  <Link to={`/work/${slug}`} className="about-experience__row">
+                    {row}
+                  </Link>
+                ) : (
+                  <div className="about-experience__row">{row}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </section>
 
       <section className="about-communities">

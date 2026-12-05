@@ -30,11 +30,6 @@ export default function WorkPage() {
     [filter],
   );
 
-  const [leftColumnProjects, rightColumnProjects] = useMemo(() => [
-    filteredProjects.filter((_, index) => index % 2 === 0),
-    filteredProjects.filter((_, index) => index % 2 === 1),
-  ], [filteredProjects]);
-
   useEffect(() => {
     const updateConstellationOpacity = () => {
       const grid = gridRef.current;
@@ -79,8 +74,7 @@ export default function WorkPage() {
                 constellations sitting to the right of the shorter lines. */}
             <h1 className="work-hero__title">
               <span>
-                Designing, developing, and delivering solutions that make an{' '}
-                <em>impact.</em>
+                Bridging the gap between design and development.
               </span>
             </h1>
             {/* Inline under the tagline, each drifting on its own cycle. */}
@@ -130,19 +124,8 @@ export default function WorkPage() {
             </section>
           )}
 
-          <div className="work-grid__columns">
-            <div className="work-grid__column">
-              {leftColumnProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
-            <div className="work-grid__column">
-              {rightColumnProjects.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
-              ))}
-            </div>
-          </div>
-          <div className="work-grid__stack">
+          {/* Same two-column grid as the pinned row, so every card lines up */}
+          <div className="work-grid__list">
             {filteredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}

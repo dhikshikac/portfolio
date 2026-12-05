@@ -1,13 +1,14 @@
 .footer {
   position: relative;
   z-index: 1;
-  padding: 64px clamp(20px, 5vw, 48px) 32px;
+  padding: 64px 0 32px;
   border-top: 1px solid var(--border-subtle);
   margin-top: 80px;
 }
 
 .footer__inner {
-  max-width: var(--page-max);
+  /* Same column as the nav and pages (--site-width in index.css) */
+  width: var(--site-width);
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
@@ -28,6 +29,59 @@
 .footer__stardust {
   font-style: italic;
   color: var(--accent-pink);
+}
+
+.footer__top {
+  position: absolute;
+  bottom: calc(100% + 20px);
+  /* Lines up with the right edge of the page column */
+  right: calc((100% - var(--site-width)) / 2);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  /* Solid main accent pink (day mode's --accent-pink is darker) */
+  border: 0;
+  border-radius: 10px;
+  background: #ff6b9d;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    0 2px 6px rgba(28, 38, 51, 0.12),
+    0 12px 28px rgba(255, 107, 157, 0.35);
+  transition:
+    filter var(--transition),
+    box-shadow var(--transition);
+}
+
+.footer__top:hover,
+.footer__top:focus-visible {
+  filter: brightness(1.08);
+}
+
+@keyframes footer-top-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer__top {
+    animation: footer-top-float 3s ease-in-out infinite;
+  }
+
+  .footer__top:hover {
+    animation-play-state: paused;
+  }
 }
 
 .footer__right {
